@@ -6,78 +6,181 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101014">
 <title>Flybap</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101014;color:white;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
-header{padding:24px 20px;display:flex;justify-content:space-between;align-items:center}
+body{
+ margin:0;
+ background:#101014;
+ color:white;
+ font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif
+}
+header{
+ padding:24px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center
+}
 .logo{font-size:29px;font-weight:900;letter-spacing:-1.5px}
 .logo span{color:#ff45a5}
-.avatar{background:#ff45a5;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-weight:bold}
+.avatar{
+ background:#ff45a5;
+ border-radius:50%;
+ width:42px;height:42px;
+ display:grid;place-items:center;
+ font-weight:bold
+}
 main{padding:5px 18px 110px}
 .page{display:none}
 .page.active{display:block}
 h1{font-size:27px;margin:18px 0 7px}
 .sub{color:#999;font-size:14px}
-.balance{background:linear-gradient(130deg,#38152f,#19151f);border:1px solid #66304e;border-radius:20px;padding:22px;margin:24px 0}
+.balance{
+ background:linear-gradient(130deg,#38152f,#19151f);
+ border:1px solid #66304e;
+ border-radius:20px;
+ padding:22px;margin:24px 0
+}
 .balance small{color:#e9a1ca}
 .amount{font-size:34px;font-weight:800;margin:9px 0}
 .pink{color:#ff45a5}
 .section-title{font-size:19px;font-weight:750;margin:26px 0 15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{background:#1b1b22;border:1px solid #303039;border-radius:17px;padding:18px 14px;min-height:120px}
+.tile{
+ background:#1b1b22;
+ border:1px solid #303039;
+ border-radius:17px;
+ padding:18px 14px;
+ min-height:120px
+}
 .emoji{font-size:32px;margin-bottom:12px}
 .tile strong{display:block;font-size:15px}
 .tile small{color:#999;display:block;margin-top:6px}
 button{border:0;cursor:pointer;font-size:15px;font-weight:700}
-.action{background:#ff45a5;color:white;border-radius:13px;padding:14px;width:100%;margin-top:16px}
+.action{
+ background:#ff45a5;color:white;
+ border-radius:13px;padding:14px;
+ width:100%;margin-top:16px
+}
 .action:disabled{background:#45404a;color:#aaa}
-.case{background:linear-gradient(145deg,#32142c,#1c1b25);border:1px solid #59304b;border-radius:18px;padding:20px;margin-bottom:13px}
+.case{
+ background:linear-gradient(145deg,#32142c,#1c1b25);
+ border:1px solid #59304b;
+ border-radius:18px;padding:20px;margin-bottom:13px
+}
 .case .emoji{font-size:43px}
-.item{background:#202027;border-radius:14px;padding:15px;text-align:center}
+.item{
+ background:#202027;border-radius:14px;
+ padding:15px;text-align:center;min-width:0
+}
 .item .emoji{font-size:35px}
 .item small{color:#aaa}
-nav{position:fixed;bottom:0;left:0;right:0;background:#19191f;border-top:1px solid #333;padding:10px 5px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around}
-nav button{background:none;color:#92929d;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#19191f;border-top:1px solid #333;
+ padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+ display:flex;justify-content:space-around;z-index:10
+}
+nav button{
+ background:none;color:#92929d;font-size:11px;
+ display:flex;flex-direction:column;
+ align-items:center;gap:5px
+}
 nav button span{font-size:22px}
 nav button.active{color:#ff45a5}
 .notice{color:#aaa;font-size:13px;line-height:1.5;margin-top:16px}
+
+/* Telegram gifts */
+.gift-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;margin-top:20px
+}
+.gift-card{
+ background:#1b1b22;
+ border:1px solid #39303a;
+ border-radius:17px;
+ padding:12px;
+ text-align:center;
+ min-width:0;
+ overflow:hidden
+}
+.gift-animation{
+ width:100%;
+ height:135px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden
+}
+.gift-animation svg,
+.gift-animation canvas{
+ max-width:100%;
+ max-height:100%
+}
+.gift-name{font-weight:700;font-size:14px;margin-top:8px}
+.gift-caption{color:#999;font-size:11px;margin-top:5px}
+.gift-error{color:#ff80bd;font-size:11px;margin-top:8px}
+.loading{color:#aaa;text-align:center;padding:25px}
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">Fly<span>bap</span></div>
  <div class="avatar">F</div>
 </header>
 
 <main>
+
 <section class="page active" id="home">
  <h1>Привет! 👋</h1>
  <div class="sub">Добро пожаловать в Flybap</div>
+
  <div class="balance">
   <small>ТВОЙ БАЛАНС</small>
   <div class="amount">0 <span class="pink">🪙</span></div>
   <small>Виртуальные монеты</small>
  </div>
+
  <div class="section-title">Быстрый доступ</div>
  <div class="grid">
-  <div class="tile" onclick="showPage('cases')"><div class="emoji">🎁</div><strong>Коллекция</strong><small>Смотри предметы</small></div>
-  <div class="tile" onclick="showPage('daily')"><div class="emoji">🎀</div><strong>Подарок дня</strong><small>Раз в 24 часа</small></div>
-  <div class="tile" onclick="showPage('inventory')"><div class="emoji">📦</div><strong>Инвентарь</strong><small>Твои предметы</small></div>
-  <div class="tile" onclick="showPage('profile')"><div class="emoji">👤</div><strong>Профиль</strong><small>Твоя статистика</small></div>
+  <div class="tile" onclick="showPage('cases')">
+   <div class="emoji">🎁</div>
+   <strong>Коллекция</strong>
+   <small>Смотри подарки</small>
+  </div>
+  <div class="tile" onclick="showPage('daily')">
+   <div class="emoji">🎀</div>
+   <strong>Подарок дня</strong>
+   <small>Раз в 24 часа</small>
+  </div>
+  <div class="tile" onclick="showPage('inventory')">
+   <div class="emoji">📦</div>
+   <strong>Инвентарь</strong>
+   <small>Твои предметы</small>
+  </div>
+  <div class="tile" onclick="showPage('profile')">
+   <div class="emoji">👤</div>
+   <strong>Профиль</strong>
+   <small>Твоя статистика</small>
+  </div>
  </div>
 </section>
 
 <section class="page" id="cases">
  <h1>Коллекция 🎁</h1>
- <p class="sub">Изучай виртуальные коллекции Flybap.</p>
- <div class="case"><div class="emoji">🌸</div><strong>Pink Collection</strong><p class="sub">Розовые коллекционные предметы.</p></div>
- <div class="case"><div class="emoji">💎</div><strong>Crystal Collection</strong><p class="sub">Кристаллы и украшения.</p></div>
- <div class="case"><div class="emoji">⭐</div><strong>Star Collection</strong><p class="sub">Звёздные коллекционные предметы.</p></div>
+ <p class="sub">Анимированные подарки Telegram.</p>
+ <div id="telegramGifts" class="gift-grid">
+  <div class="loading">Загрузка подарков...</div>
+ </div>
 </section>
 
 <section class="page" id="daily">
  <h1>Подарок дня 🎀</h1>
  <p class="sub">Один бесплатный подарок каждые 24 часа.</p>
+
  <div class="case" style="text-align:center;padding:35px 20px">
   <div class="emoji" style="font-size:65px">🎁</div>
   <h2>Ежедневный подарок</h2>
@@ -90,9 +193,7 @@ nav button.active{color:#ff45a5}
 <section class="page" id="inventory">
  <h1>Инвентарь 📦</h1>
  <p class="sub">Твоя коллекция предметов.</p>
- <div class="grid" id="items">
-  <div class="item"><div class="emoji">🌸</div><strong>Цветок</strong><small>Стартовый предмет</small></div>
- </div>
+ <div class="grid" id="items"></div>
 </section>
 
 <section class="page" id="profile">
@@ -102,72 +203,213 @@ nav button.active{color:#ff45a5}
   <h2>Игрок Flybap</h2>
   <p class="sub">Участник сообщества Flybap</p>
  </div>
- <div class="tile"><strong>0 🪙 Баланс</strong><small>Виртуальные монеты</small></div>
- <div class="tile" style="margin-top:12px"><strong id="itemCount">1 предмет</strong><small>В коллекции</small></div>
+ <div class="tile">
+  <strong>0 🪙 Баланс</strong>
+  <small>Виртуальные монеты</small>
+ </div>
+ <div class="tile" style="margin-top:12px">
+  <strong id="itemCount">1 предмет</strong>
+  <small>В коллекции</small>
+ </div>
 </section>
 
 <section class="page" id="tasks">
  <h1>Задания ⭐</h1>
- <div class="case"><div class="emoji">🎀</div><strong>Посети Flybap</strong><p class="sub">Заглядывай в приложение каждый день.</p></div>
- <div class="case"><div class="emoji">📦</div><strong>Собери коллекцию</strong><p class="sub">Пополняй свою виртуальную коллекцию.</p></div>
+ <div class="case">
+  <div class="emoji">🎀</div>
+  <strong>Посети Flybap</strong>
+  <p class="sub">Заглядывай в приложение каждый день.</p>
+ </div>
+ <div class="case">
+  <div class="emoji">📦</div>
+  <strong>Собери коллекцию</strong>
+  <p class="sub">Пополняй свою виртуальную коллекцию.</p>
+ </div>
 </section>
+
 </main>
 
 <nav>
- <button class="active" onclick="showPage('home',this)"><span>⌂</span>Главная</button>
- <button onclick="showPage('cases',this)"><span>🎁</span>Коллекция</button>
- <button onclick="showPage('daily',this)"><span>🎀</span>Подарок</button>
- <button onclick="showPage('inventory',this)"><span>📦</span>Инвентарь</button>
- <button onclick="showPage('profile',this)"><span>👤</span>Профиль</button>
+ <button class="active" onclick="showPage('home',this)">
+  <span>⌂</span>Главная
+ </button>
+ <button onclick="showPage('cases',this)">
+  <span>🎁</span>Коллекция
+ </button>
+ <button onclick="showPage('daily',this)">
+  <span>🎀</span>Подарок
+ </button>
+ <button onclick="showPage('inventory',this)">
+  <span>📦</span>Инвентарь
+ </button>
+ <button onclick="showPage('profile',this)">
+  <span>👤</span>Профиль
+ </button>
 </nav>
+
+<!-- TGS animation viewer -->
+<script src="https://cdn.jsdelivr.net/gh/Maybeoff/tgs-viewer@v1.0.0/tgs-viewer.min.js"></script>
 
 <script>
 function showPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
+
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
- else document.querySelectorAll('nav button')[0].classList.add('active');
+
+ if(btn){
+  btn.classList.add('active');
+ }else{
+  const index={
+   home:0,cases:1,daily:2,inventory:3,profile:4
+  }[id];
+  if(index!==undefined){
+   document.querySelectorAll('nav button')[index].classList.add('active');
+  }
+ }
 }
-const giftItems=['🌸 Розовый цветок','💎 Маленький кристалл','⭐ Звёздочка','🎀 Розовая лента'];
+
+/* Telegram gifts from Supabase Storage */
+const STORAGE_URL =
+ "https://vdogsssxlaegepekdveg.supabase.co/storage/v1/object/public/flybap-gifts/telegram/";
+
+const telegramGifts = [
+ ["5170145012310081615","💝","Подарок 1"],
+ ["5170233102089322756","🧸","Подарок 2"],
+ ["5170250947678437525","🎁","Подарок 3"],
+ ["5168103777563050263","🌹","Подарок 4"],
+ ["5170144170496491616","🎂","Подарок 5"],
+ ["5170314324215857265","💐","Подарок 6"],
+ ["5170564780938756245","🚀","Подарок 7"],
+ ["5168043875654172773","🏆","Подарок 8"],
+ ["5170690322832818290","💍","Подарок 9"],
+ ["5170521118301225164","💎","Подарок 10"],
+ ["6028601630662853006","🍾","Подарок 11"]
+];
+
+let giftsRendered = false;
+
+async function renderTelegramGifts(){
+ if(giftsRendered)return;
+
+ const grid=document.getElementById("telegramGifts");
+ grid.innerHTML="";
+
+ if(typeof TGSViewer==="undefined"){
+  grid.innerHTML='<p class="gift-error">Не удалось загрузить проигрыватель анимаций. Обнови страницу.</p>';
+  return;
+ }
+
+ for(const [id,emoji,name] of telegramGifts){
+  const card=document.createElement("div");
+  card.className="gift-card";
+
+  const animation=document.createElement("div");
+  animation.className="gift-animation";
+  animation.id="gift-"+id;
+  animation.textContent=emoji;
+
+  const title=document.createElement("div");
+  title.className="gift-name";
+  title.textContent=name;
+
+  const caption=document.createElement("div");
+  caption.className="gift-caption";
+  caption.textContent="Telegram Gift";
+
+  const error=document.createElement("div");
+  error.className="gift-error";
+
+  card.append(animation,title,caption,error);
+  grid.appendChild(card);
+
+  try{
+   const viewer=new TGSViewer(animation,{
+    autoplay:true,
+    loop:true,
+    width:150,
+    height:150
+   });
+
+   await viewer.loadFromURL(STORAGE_URL+id+".tgs");
+  }catch(e){
+   console.error("Gift loading error:",id,e);
+   animation.textContent=emoji;
+   error.textContent="Анимация не загрузилась";
+  }
+ }
+
+ giftsRendered=true;
+}
+
+/* Local demo inventory */
+const giftItems=[
+ "🌸 Розовый цветок",
+ "💎 Маленький кристалл",
+ "⭐ Звёздочка",
+ "🎀 Розовая лента"
+];
+
 function getItems(){
- try{return JSON.parse(localStorage.getItem('flybap_items'))||['🌸 Стартовый цветок']}
- catch(e){return ['🌸 Стартовый цветок']}
+ try{
+  return JSON.parse(localStorage.getItem('flybap_items'))||['🌸 Стартовый цветок'];
+ }catch(e){
+  return ['🌸 Стартовый цветок'];
+ }
 }
+
 function updateInventory(){
  const items=getItems();
- document.getElementById('items').innerHTML=items.map(x=>'<div class="item"><div class="emoji">'+x.split(' ')[0]+'</div><strong>'+x+'</strong><small>Коллекционный предмет</small></div>').join('');
+
+ document.getElementById('items').innerHTML=items.map(x=>
+  '<div class="item"><div class="emoji">'+x.split(' ')[0]+'</div><strong>'+x+'</strong><small>Коллекционный предмет</small></div>'
+ ).join('');
+
  document.getElementById('itemCount').textContent=items.length+' предметов';
 }
+
 function updateGift(){
  const last=Number(localStorage.getItem('flybap_gift')||0);
  const left=86400000-(Date.now()-last);
  const button=document.getElementById('giftButton');
  const status=document.getElementById('giftStatus');
+
  if(left>0){
- button.disabled=true;
- button.textContent='Уже получено';
- status.textContent='Следующий подарок будет доступен через '+Math.ceil(left/3600000)+' ч.';
+  button.disabled=true;
+  button.textContent='Уже получено';
+  status.textContent='Следующий подарок будет доступен через '+Math.ceil(left/3600000)+' ч.';
  }else{
- button.disabled=false;
- button.textContent='Забрать подарок';
- status.textContent='Подарок доступен!';
+  button.disabled=false;
+  button.textContent='Забрать подарок';
+  status.textContent='Подарок доступен!';
  }
 }
+
 function claimGift(){
  const last=Number(localStorage.getItem('flybap_gift')||0);
- if(Date.now()-last<86400000){updateGift();return;}
+
+ if(Date.now()-last<86400000){
+  updateGift();
+  return;
+ }
+
  const items=getItems();
  const gift=giftItems[Math.floor(Math.random()*giftItems.length)];
+
  items.push(gift);
  localStorage.setItem('flybap_items',JSON.stringify(items));
  localStorage.setItem('flybap_gift',String(Date.now()));
+
  updateInventory();
  updateGift();
+
  alert('Твой подарок: '+gift+' 💗');
 }
+
 updateInventory();
 updateGift();
+renderTelegramGifts();
 </script>
+
 </body>
 </html>
