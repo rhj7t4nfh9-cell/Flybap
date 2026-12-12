@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,410 +5,280 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101014">
 <title>Flybap</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#101014;
- color:white;
- font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif
-}
-header{
- padding:24px 20px;
- display:flex;
- justify-content:space-between;
- align-items:center
-}
-.logo{font-size:29px;font-weight:900;letter-spacing:-1.5px}
-.logo span{color:#ff45a5}
-.avatar{
- background:#ff45a5;
- border-radius:50%;
- width:42px;height:42px;
- display:grid;place-items:center;
- font-weight:bold
-}
-main{padding:5px 18px 110px}
-.page{display:none}
-.page.active{display:block}
-h1{font-size:27px;margin:18px 0 7px}
-.sub{color:#999;font-size:14px}
-.balance{
- background:linear-gradient(130deg,#38152f,#19151f);
- border:1px solid #66304e;
- border-radius:20px;
- padding:22px;margin:24px 0
-}
-.balance small{color:#e9a1ca}
-.amount{font-size:34px;font-weight:800;margin:9px 0}
-.pink{color:#ff45a5}
+:root{--accent:#ff45a5;--bg:#101014;--panel:#1b1b22;--border:#303039;--soft:#999}
+body{margin:0;background:var(--bg);color:white;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;transition:background .2s}
+body[data-theme="lavender"]{--accent:#b58cff;--bg:#100e19;--panel:#211b2d;--border:#49375e}
+body[data-theme="ocean"]{--accent:#42b9ff;--bg:#09131d;--panel:#142331;--border:#28475c}
+body[data-theme="mint"]{--accent:#53e0b0;--bg:#0b1715;--panel:#172723;--border:#315348}
+body[data-theme="sunset"]{--accent:#ff8758;--bg:#1a1013;--panel:#2b1b20;--border:#59333a}
+body[data-theme="ruby"]{--accent:#ff426b;--bg:#170b11;--panel:#29131d;--border:#5c2639}
+body[data-theme="gold"]{--accent:#e7bd58;--bg:#17140c;--panel:#292315;--border:#594a27}
+body[data-theme="ice"]{--accent:#8ce6ff;--bg:#0b141a;--panel:#172630;--border:#31505e}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:29px;font-weight:900;letter-spacing:-1.5px}.logo span{color:var(--accent)}
+.avatar{background:var(--accent);color:#fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-weight:bold}
+main{padding:5px 18px 115px;max-width:760px;margin:auto}
+.page{display:none}.page.active{display:block}
+h1{font-size:27px;margin:18px 0 7px}.sub{color:var(--soft);font-size:14px;line-height:1.45}
+.balance{background:linear-gradient(130deg,color-mix(in srgb,var(--accent) 28%,#19151f),#19151f);border:1px solid color-mix(in srgb,var(--accent) 50%,#66304e);border-radius:20px;padding:22px;margin:24px 0}
+.balance small{color:#e9c5dc}.amount{font-size:30px;font-weight:800;margin:9px 0}.pink{color:var(--accent)}
 .section-title{font-size:19px;font-weight:750;margin:26px 0 15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{
- background:#1b1b22;
- border:1px solid #303039;
- border-radius:17px;
- padding:18px 14px;
- min-height:120px
-}
-.emoji{font-size:32px;margin-bottom:12px}
-.tile strong{display:block;font-size:15px}
-.tile small{color:#999;display:block;margin-top:6px}
-button{border:0;cursor:pointer;font-size:15px;font-weight:700}
-.action{
- background:#ff45a5;color:white;
- border-radius:13px;padding:14px;
- width:100%;margin-top:16px
-}
-.action:disabled{background:#45404a;color:#aaa}
-.case{
- background:linear-gradient(145deg,#32142c,#1c1b25);
- border:1px solid #59304b;
- border-radius:18px;padding:20px;margin-bottom:13px
-}
-.case .emoji{font-size:43px}
-.item{
- background:#202027;border-radius:14px;
- padding:15px;text-align:center;min-width:0
-}
-.item .emoji{font-size:35px}
-.item small{color:#aaa}
-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#19191f;border-top:1px solid #333;
- padding:10px 5px calc(10px + env(safe-area-inset-bottom));
- display:flex;justify-content:space-around;z-index:10
-}
-nav button{
- background:none;color:#92929d;font-size:11px;
- display:flex;flex-direction:column;
- align-items:center;gap:5px
-}
-nav button span{font-size:22px}
-nav button.active{color:#ff45a5}
-.notice{color:#aaa;font-size:13px;line-height:1.5;margin-top:16px}
-
-/* Telegram gifts */
-.gift-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;margin-top:20px
-}
-.gift-card{
- background:#1b1b22;
- border:1px solid #39303a;
- border-radius:17px;
- padding:12px;
- text-align:center;
- min-width:0;
- overflow:hidden
-}
-.gift-animation{
- width:100%;
- height:135px;
- display:flex;
- align-items:center;
- justify-content:center;
- overflow:hidden
-}
-.gift-animation svg,
-.gift-animation canvas{
- max-width:100%;
- max-height:100%
-}
-.gift-name{font-weight:700;font-size:14px;margin-top:8px}
-.gift-caption{color:#999;font-size:11px;margin-top:5px}
-.gift-error{color:#ff80bd;font-size:11px;margin-top:8px}
-.loading{color:#aaa;text-align:center;padding:25px}
+.tile,.item,.gift-card,.case,.listing,.trade-card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:16px;min-width:0}
+.tile{min-height:112px;cursor:pointer}.emoji{font-size:32px;margin-bottom:10px}
+.tile strong{display:block;font-size:15px}.tile small,.item small{color:var(--soft);display:block;margin-top:6px}
+button,input,select{font:inherit}
+button{border:0;cursor:pointer;font-size:14px;font-weight:700}
+.action{background:var(--accent);color:white;border-radius:13px;padding:13px;width:100%;margin-top:12px}
+.action.secondary{background:#34313b}.action:disabled{background:#45404a;color:#aaa;cursor:not-allowed}
+.field{width:100%;background:#111117;color:white;border:1px solid var(--border);border-radius:12px;padding:13px;margin-top:8px}
+.case{margin:14px 0}.notice{color:#aaa;font-size:13px;line-height:1.5;margin-top:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#19191f;border-top:1px solid #333;padding:9px 4px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:10;overflow-x:auto}
+nav button{background:none;color:#92929d;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:53px}
+nav button span{font-size:20px}nav button.active{color:var(--accent)}
+.gift-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.gift-card{text-align:center;padding:12px;overflow:hidden}
+.gift-animation{width:100%;height:130px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gift-animation svg,.gift-animation canvas{max-width:100%;max-height:100%}
+.gift-name{font-weight:700;font-size:14px;margin-top:8px}.gift-caption{color:#999;font-size:11px;margin-top:5px}
+.item{text-align:center;padding:12px}.item .emoji{font-size:35px}
+.theme-swatch{height:44px;border-radius:11px;margin-bottom:10px;border:1px solid #ffffff30}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1;min-width:0}
+.small{font-size:12px;color:#aaa}.status{font-size:13px;color:#f2a9d0;margin-top:10px;white-space:pre-wrap}
+.loading{text-align:center;color:#aaa;padding:25px}
+hr{border:0;border-top:1px solid var(--border);margin:16px 0}
 </style>
 </head>
-
-<body>
-
-<header>
- <div class="logo">Fly<span>bap</span></div>
- <div class="avatar">F</div>
-</header>
-
+<body data-theme="default">
+<header><div class="logo">Fly<span>bap</span></div><div class="avatar" id="avatar">F</div></header>
 <main>
-
 <section class="page active" id="home">
- <h1>Привет! 👋</h1>
- <div class="sub">Добро пожаловать в Flybap</div>
-
- <div class="balance">
-  <small>ТВОЙ БАЛАНС</small>
-  <div class="amount">0 <span class="pink">🪙</span></div>
-  <small>Виртуальные монеты</small>
- </div>
-
- <div class="section-title">Быстрый доступ</div>
- <div class="grid">
-  <div class="tile" onclick="showPage('cases')">
-   <div class="emoji">🎁</div>
-   <strong>Коллекция</strong>
-   <small>Смотри подарки</small>
-  </div>
-  <div class="tile" onclick="showPage('daily')">
-   <div class="emoji">🎀</div>
-   <strong>Подарок дня</strong>
-   <small>Раз в 24 часа</small>
-  </div>
-  <div class="tile" onclick="showPage('inventory')">
-   <div class="emoji">📦</div>
-   <strong>Инвентарь</strong>
-   <small>Твои предметы</small>
-  </div>
-  <div class="tile" onclick="showPage('profile')">
-   <div class="emoji">👤</div>
-   <strong>Профиль</strong>
-   <small>Твоя статистика</small>
-  </div>
- </div>
+<h1 id="hello">Привет! 👋</h1><div class="sub">Добро пожаловать в Flybap</div>
+<div class="balance"><small>ТВОЙ БАЛАНС</small><div class="amount"><span id="coins">0</span> <span class="pink">🪙</span></div><div><b id="gems">0</b> 💎</div><small>Твои игровые валюты</small></div>
+<div class="section-title">Быстрый доступ</div>
+<div class="grid">
+<div class="tile" onclick="showPage('cases')"><div class="emoji">🎁</div><strong>Коллекция</strong><small>Смотри подарки</small></div>
+<div class="tile" onclick="showPage('daily')"><div class="emoji">🎀</div><strong>Подарок дня</strong><small>Раз в 24 часа</small></div>
+<div class="tile" onclick="showPage('inventory')"><div class="emoji">📦</div><strong>Инвентарь</strong><small>Твои предметы</small></div>
+<div class="tile" onclick="showPage('themes')"><div class="emoji">🎨</div><strong>Темы</strong><small>Настрой оформление</small></div>
+<div class="tile" onclick="showPage('market')"><div class="emoji">🛒</div><strong>Маркет</strong><small>Покупай и продавай</small></div>
+<div class="tile" onclick="showPage('trades')"><div class="emoji">🔄</div><strong>Обмены</strong><small>Меняйся с игроками</small></div>
+</div>
 </section>
 
-<section class="page" id="cases">
- <h1>Коллекция 🎁</h1>
- <p class="sub">Анимированные подарки Telegram.</p>
- <div id="telegramGifts" class="gift-grid">
-  <div class="loading">Загрузка подарков...</div>
- </div>
+<section class="page" id="cases"><h1>Коллекция 🎁</h1><p class="sub">Анимированные подарки из каталога Flybap.</p><div id="telegramGifts" class="gift-grid"><div class="loading">Загрузка подарков...</div></div></section>
+
+<section class="page" id="daily"><h1>Подарок дня 🎀</h1><p class="sub">Награда доступна раз в 24 часа.</p>
+<div class="case" style="text-align:center;padding:30px 18px"><div class="emoji" style="font-size:60px">🎁</div><h2>Ежедневная награда</h2><p class="sub">100 монет и случайный подарок из каталога.</p><button class="action" id="dailyButton" onclick="claimDaily()">Забрать подарок</button><p class="notice" id="dailyStatus">Проверяем доступность...</p></div></section>
+
+<section class="page" id="inventory"><h1>Инвентарь 📦</h1><p class="sub">Предметы, сохранённые в твоём аккаунте.</p><div class="grid" id="items"><div class="loading">Загрузка...</div></div></section>
+
+<section class="page" id="profile"><h1>Профиль 👤</h1><div class="balance"><div class="avatar" id="profileAvatar">F</div><h2 id="profileName">Игрок Flybap</h2><p class="sub" id="profileUsername">Username не установлен</p><p>🪙 <b id="profileCoins">0</b>　💎 <b id="profileGems">0</b></p></div>
+<div class="tile"><strong id="itemCount">0 предметов</strong><small>В инвентаре</small></div>
+<div class="case"><b>Твой username</b><p class="small">3–20 символов: латинские буквы, цифры и подчёркивание.</p><input class="field" id="usernameInput" placeholder="например, flyplayer_01" maxlength="20"><button class="action" onclick="saveUsername()">Сохранить username</button><div class="status" id="usernameStatus"></div></div>
 </section>
 
-<section class="page" id="daily">
- <h1>Подарок дня 🎀</h1>
- <p class="sub">Один бесплатный подарок каждые 24 часа.</p>
+<section class="page" id="themes"><h1>Темы оформления 🎨</h1><p class="sub">Покупай темы за монеты или гемы. Купленная тема останется у тебя.</p><div id="themeGrid" class="grid"><div class="loading">Загрузка тем...</div></div></section>
 
- <div class="case" style="text-align:center;padding:35px 20px">
-  <div class="emoji" style="font-size:65px">🎁</div>
-  <h2>Ежедневный подарок</h2>
-  <p class="sub">Получи новый коллекционный предмет.</p>
-  <button class="action" id="giftButton" onclick="claimGift()">Забрать подарок</button>
-  <p class="notice" id="giftStatus">Подарок доступен!</p>
- </div>
-</section>
+<section class="page" id="market"><h1>Маркет 🛒</h1><p class="sub">Комиссия Flybap — 0%. Цены указываются в монетах.</p>
+<div class="case"><b>Выставить предмет</b><select class="field" id="sellItem"></select><input class="field" id="sellQty" type="number" min="1" value="1" placeholder="Количество"><input class="field" id="sellPrice" type="number" min="1" placeholder="Цена в монетах"><button class="action" onclick="createListing()">Выставить на рынок</button><div class="status" id="sellStatus"></div></div>
+<div id="marketList"><div class="loading">Загрузка рынка...</div></div></section>
 
-<section class="page" id="inventory">
- <h1>Инвентарь 📦</h1>
- <p class="sub">Твоя коллекция предметов.</p>
- <div class="grid" id="items"></div>
-</section>
+<section class="page" id="trades"><h1>Обмены 🔄</h1><p class="sub">Найди игрока по username и создай обмен. Добавляй свои предметы в предложение.</p>
+<div class="case"><b>Новый обмен</b><input class="field" id="receiverUsername" placeholder="username игрока"><button class="action" onclick="createTrade()">Создать обмен</button><div class="status" id="tradeCreateStatus"></div></div>
+<div id="tradeList"><div class="loading">Загрузка обменов...</div></div></section>
 
-<section class="page" id="profile">
- <h1>Профиль 👤</h1>
- <div class="balance">
-  <div class="avatar">F</div>
-  <h2>Игрок Flybap</h2>
-  <p class="sub">Участник сообщества Flybap</p>
- </div>
- <div class="tile">
-  <strong>0 🪙 Баланс</strong>
-  <small>Виртуальные монеты</small>
- </div>
- <div class="tile" style="margin-top:12px">
-  <strong id="itemCount">1 предмет</strong>
-  <small>В коллекции</small>
- </div>
-</section>
-
-<section class="page" id="tasks">
- <h1>Задания ⭐</h1>
- <div class="case">
-  <div class="emoji">🎀</div>
-  <strong>Посети Flybap</strong>
-  <p class="sub">Заглядывай в приложение каждый день.</p>
- </div>
- <div class="case">
-  <div class="emoji">📦</div>
-  <strong>Собери коллекцию</strong>
-  <p class="sub">Пополняй свою виртуальную коллекцию.</p>
- </div>
-</section>
-
+<section class="page" id="tasks"><h1>Задания ⭐</h1><div class="case"><div class="emoji">🎀</div><b>Посети Flybap</b><p class="sub">Заглядывай в приложение каждый день.</p></div></section>
 </main>
-
 <nav>
- <button class="active" onclick="showPage('home',this)">
-  <span>⌂</span>Главная
- </button>
- <button onclick="showPage('cases',this)">
-  <span>🎁</span>Коллекция
- </button>
- <button onclick="showPage('daily',this)">
-  <span>🎀</span>Подарок
- </button>
- <button onclick="showPage('inventory',this)">
-  <span>📦</span>Инвентарь
- </button>
- <button onclick="showPage('profile',this)">
-  <span>👤</span>Профиль
- </button>
+<button class="active" onclick="showPage('home',this)"><span>⌂</span>Главная</button>
+<button onclick="showPage('cases',this)"><span>🎁</span>Коллекция</button>
+<button onclick="showPage('daily',this)"><span>🎀</span>Подарок</button>
+<button onclick="showPage('inventory',this)"><span>📦</span>Инвентарь</button>
+<button onclick="showPage('profile',this)"><span>👤</span>Профиль</button>
+<button onclick="showPage('themes',this)"><span>🎨</span>Темы</button>
+<button onclick="showPage('market',this)"><span>🛒</span>Маркет</button>
+<button onclick="showPage('trades',this)"><span>🔄</span>Обмен</button>
 </nav>
-
-<!-- TGS animation viewer -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/gh/Maybeoff/tgs-viewer@v1.0.0/tgs-viewer.min.js"></script>
-
 <script>
+const SUPABASE_URL="https://vdogsssxlaegepekdveg.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_eSMpDFBXEj33gIxFNIofjQ_JPUuyARf";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const STORAGE_URL=SUPABASE_URL+"/storage/v1/object/public/flybap-gifts/telegram/";
+const tgsIds=["5170145012310081615","5170233102089322756","5170250947678437525","5168103777563050263","5170144170496491616","5170314324215857265","5170564780938756245","5168043875654172773","5170690322832818290","5170521118301225164","6028601630662853006"];
+let authUser=null, player=null, inventory=[], catalog=[], ownedThemes=[], listings=[], trades=[], giftRenderStarted=false;
+
 function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
-
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-
- if(btn){
-  btn.classList.add('active');
- }else{
-  const index={
-   home:0,cases:1,daily:2,inventory:3,profile:4
-  }[id];
-  if(index!==undefined){
-   document.querySelectorAll('nav button')[index].classList.add('active');
-  }
- }
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id); if(page)page.classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ else {const idx={home:0,cases:1,daily:2,inventory:3,profile:4,themes:5,market:6,trades:7}[id];if(idx!==undefined)document.querySelectorAll("nav button")[idx]?.classList.add("active");}
+ if(id==="themes")renderThemes(); if(id==="market")loadMarket(); if(id==="trades")loadTrades();
 }
-
-/* Telegram gifts from Supabase Storage */
-const STORAGE_URL =
- "https://vdogsssxlaegepekdveg.supabase.co/storage/v1/object/public/flybap-gifts/telegram/";
-
-const telegramGifts = [
- ["5170145012310081615","💝","Подарок 1"],
- ["5170233102089322756","🧸","Подарок 2"],
- ["5170250947678437525","🎁","Подарок 3"],
- ["5168103777563050263","🌹","Подарок 4"],
- ["5170144170496491616","🎂","Подарок 5"],
- ["5170314324215857265","💐","Подарок 6"],
- ["5170564780938756245","🚀","Подарок 7"],
- ["5168043875654172773","🏆","Подарок 8"],
- ["5170690322832818290","💍","Подарок 9"],
- ["5170521118301225164","💎","Подарок 10"],
- ["6028601630662853006","🍾","Подарок 11"]
-];
-
-let giftsRendered = false;
-
-async function renderTelegramGifts(){
- if(giftsRendered)return;
-
- const grid=document.getElementById("telegramGifts");
- grid.innerHTML="";
-
- if(typeof TGSViewer==="undefined"){
-  grid.innerHTML='<p class="gift-error">Не удалось загрузить проигрыватель анимаций. Обнови страницу.</p>';
-  return;
- }
-
- for(const [id,emoji,name] of telegramGifts){
-  const card=document.createElement("div");
-  card.className="gift-card";
-
-  const animation=document.createElement("div");
-  animation.className="gift-animation";
-  animation.id="gift-"+id;
-  animation.textContent=emoji;
-
-  const title=document.createElement("div");
-  title.className="gift-name";
-  title.textContent=name;
-
-  const caption=document.createElement("div");
-  caption.className="gift-caption";
-  caption.textContent="Telegram Gift";
-
-  const error=document.createElement("div");
-  error.className="gift-error";
-
-  card.append(animation,title,caption,error);
-  grid.appendChild(card);
-
-  try{
-   const viewer=new TGSViewer(animation,{
-    autoplay:true,
-    loop:true,
-    width:150,
-    height:150
-   });
-
-   await viewer.loadFromURL(STORAGE_URL+id+".tgs");
-  }catch(e){
-   console.error("Gift loading error:",id,e);
-   animation.textContent=emoji;
-   error.textContent="Анимация не загрузилась";
-  }
- }
-
- giftsRendered=true;
-}
-
-/* Local demo inventory */
-const giftItems=[
- "🌸 Розовый цветок",
- "💎 Маленький кристалл",
- "⭐ Звёздочка",
- "🎀 Розовая лента"
-];
-
-function getItems(){
+function msg(id,text){const el=document.getElementById(id);if(el)el.textContent=text||""}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fail(e){console.error(e);return e?.message||String(e)}
+async function rpc(name,args={}){const {data,error}=await db.rpc(name,args);if(error)throw error;return data}
+async function boot(){
  try{
-  return JSON.parse(localStorage.getItem('flybap_items'))||['🌸 Стартовый цветок'];
- }catch(e){
-  return ['🌸 Стартовый цветок'];
+  const {data:sessionData}=await db.auth.getSession();
+  if(!sessionData.session){
+   const {data,error}=await db.auth.signInAnonymously();if(error)throw error;
+   authUser=data.user;
+  }else authUser=sessionData.session.user;
+  const tg=window.Telegram?.WebApp;tg?.ready?.();
+  const display=(tg?.initDataUnsafe?.user?.first_name||"Игрок").slice(0,32);
+  const {data:existing,error:readErr}=await db.from("players").select("*").eq("auth_user_id",authUser.id).maybeSingle();
+  if(readErr)throw readErr;
+  if(existing)player=existing;
+  else{
+   const {data,error}=await db.rpc("flybap_guest_start",{p_display_name:display});
+   if(error)throw error;
+   const {data:p,error:pe}=await db.from("players").select("*").eq("id",data).single();
+   if(pe)throw pe;player=p;
+  }
+  await refreshAll();
+  await loadCatalog();
+  await loadThemes();
+  await loadDailyStatus();
+  renderTelegramGifts();
+ }catch(e){console.error(e);document.getElementById("hello").textContent="Не удалось подключиться";alert("Ошибка подключения к Flybap: "+fail(e));}
+}
+async function refreshPlayer(){
+ const {data,error}=await db.from("players").select("*").eq("auth_user_id",authUser.id).single();
+ if(error)throw error;player=data;applyTheme();renderBalances();
+}
+function applyTheme(){document.body.dataset.theme=player?.selected_theme||"default"}
+function renderBalances(){
+ const c=Number(player?.coins||0),g=Number(player?.gems||0),name=player?.display_name||"Игрок Flybap";
+ ["coins","profileCoins"].forEach(id=>document.getElementById(id).textContent=c.toLocaleString("ru-RU"));
+ ["gems","profileGems"].forEach(id=>document.getElementById(id).textContent=g.toLocaleString("ru-RU"));
+ document.getElementById("hello").textContent="Привет, "+name+"! 👋";
+ document.getElementById("profileName").textContent=name;
+ document.getElementById("profileUsername").textContent=player?.username?"@"+player.username:"Username не установлен";
+ document.getElementById("usernameInput").value=player?.username||"";
+ document.getElementById("avatar").textContent=name[0]?.toUpperCase()||"F";
+ document.getElementById("profileAvatar").textContent=name[0]?.toUpperCase()||"F";
+}
+async function refreshInventory(){
+ const {data,error}=await db.from("inventory").select("id,gift_id,level,quantity,acquired_at").eq("player_id",player.id).order("acquired_at",{ascending:false});
+ if(error)throw error;
+ inventory=data||[];
+ const ids=[...new Set(inventory.map(x=>x.gift_id))];
+ if(ids.length){const {data:g,error:ge}=await db.from("gift_catalog").select("id,name,rarity,image_url").in("id",ids);if(ge)throw ge;catalog=g||[];}
+ renderInventory();
+}
+async function refreshAll(){await refreshPlayer();await refreshInventory()}
+function renderInventory(){
+ const box=document.getElementById("items");
+ document.getElementById("itemCount").textContent=inventory.reduce((n,x)=>n+Number(x.quantity||1),0)+" предметов";
+ if(!inventory.length){box.innerHTML='<p class="sub">Пока нет предметов. Забери подарок дня!</p>';document.getElementById("sellItem").innerHTML="";return}
+ box.innerHTML=inventory.map(x=>{const g=catalog.find(z=>z.id===x.gift_id);return `<div class="item"><div class="emoji">🎁</div><strong>${esc(g?.name||("Подарок #"+x.gift_id))}</strong><small>${esc(g?.rarity||"Коллекционный")} · x${x.quantity}</small></div>`}).join("");
+ document.getElementById("sellItem").innerHTML=inventory.map(x=>{const g=catalog.find(z=>z.id===x.gift_id);return `<option value="${x.id}">${esc(g?.name||("Подарок #"+x.gift_id))} · x${x.quantity}</option>`}).join("");
+}
+async function loadCatalog(){
+ const {data,error}=await db.from("gift_catalog").select("id,name,rarity,image_url,is_available").eq("is_available",true).order("id");
+ if(error)throw error;catalog=data||[];
+}
+async function renderTelegramGifts(){
+ if(giftRenderStarted)return;giftRenderStarted=true;
+ const grid=document.getElementById("telegramGifts");grid.innerHTML="";
+ const fallback=["💝","🧸","🎁","🌹","🎂","💐","🚀","🏆","💍","💎","🍾"];
+ for(let i=0;i<tgsIds.length;i++){
+  const id=tgsIds[i],card=document.createElement("div");card.className="gift-card";
+  const animation=document.createElement("div");animation.className="gift-animation";animation.textContent=fallback[i];
+  const title=document.createElement("div");title.className="gift-name";title.textContent=catalog[i]?.name||("Подарок "+(i+1));
+  const caption=document.createElement("div");caption.className="gift-caption";caption.textContent=catalog[i]?.rarity||"Telegram Gift";
+  card.append(animation,title,caption);grid.appendChild(card);
+  try{if(typeof TGSViewer!=="undefined"){const viewer=new TGSViewer(animation,{autoplay:true,loop:true,width:150,height:150});await viewer.loadFromURL(STORAGE_URL+id+".tgs");}}
+  catch(e){console.warn("TGS load failed",id,e)}
  }
 }
-
-function updateInventory(){
- const items=getItems();
-
- document.getElementById('items').innerHTML=items.map(x=>
-  '<div class="item"><div class="emoji">'+x.split(' ')[0]+'</div><strong>'+x+'</strong><small>Коллекционный предмет</small></div>'
- ).join('');
-
- document.getElementById('itemCount').textContent=items.length+' предметов';
+async function loadDailyStatus(){
+ try{
+  const last=player.last_daily_claim_at?new Date(player.last_daily_claim_at).getTime():0;
+  const left=86400000-(Date.now()-last);
+  const b=document.getElementById("dailyButton");
+  if(left>0){b.disabled=true;b.textContent="Уже получено";msg("dailyStatus","Следующая награда примерно через "+Math.ceil(left/3600000)+" ч.");}
+  else{b.disabled=false;b.textContent="Забрать подарок";msg("dailyStatus","Подарок доступен: 100 монет и случайный предмет!");}
+ }catch(e){msg("dailyStatus",fail(e))}
 }
-
-function updateGift(){
- const last=Number(localStorage.getItem('flybap_gift')||0);
- const left=86400000-(Date.now()-last);
- const button=document.getElementById('giftButton');
- const status=document.getElementById('giftStatus');
-
- if(left>0){
-  button.disabled=true;
-  button.textContent='Уже получено';
-  status.textContent='Следующий подарок будет доступен через '+Math.ceil(left/3600000)+' ч.';
- }else{
-  button.disabled=false;
-  button.textContent='Забрать подарок';
-  status.textContent='Подарок доступен!';
- }
+async function claimDaily(){
+ const b=document.getElementById("dailyButton");b.disabled=true;
+ try{const result=await rpc("flybap_claim_daily");await refreshAll();await loadDailyStatus();alert("Получено: 100 монет и "+(result.gift_name||"подарок")+" 🎁");}
+ catch(e){alert(fail(e));await loadDailyStatus()}
 }
-
-function claimGift(){
- const last=Number(localStorage.getItem('flybap_gift')||0);
-
- if(Date.now()-last<86400000){
-  updateGift();
-  return;
- }
-
- const items=getItems();
- const gift=giftItems[Math.floor(Math.random()*giftItems.length)];
-
- items.push(gift);
- localStorage.setItem('flybap_items',JSON.stringify(items));
- localStorage.setItem('flybap_gift',String(Date.now()));
-
- updateInventory();
- updateGift();
-
- alert('Твой подарок: '+gift+' 💗');
+async function loadThemes(){
+ const {data,error}=await db.from("flybap_themes").select("*").order("sort_order");
+ if(error)throw error;
+ const {data:owned,error:oe}=await db.from("flybap_player_themes").select("theme_id").eq("player_id",player.id);
+ if(oe)throw oe;ownedThemes=(owned||[]).map(x=>x.theme_id);
+ renderThemes(data||[]);
 }
-
-updateInventory();
-updateGift();
-renderTelegramGifts();
+const themeColors={default:"#ff45a5",lavender:"#b58cff",ocean:"#42b9ff",mint:"#53e0b0",sunset:"#ff8758",ruby:"#ff426b",gold:"#e7bd58",ice:"#8ce6ff"};
+function renderThemes(data){
+ const themes=data||window.flybapThemeCache||[];
+ if(data)window.flybapThemeCache=data;
+ document.getElementById("themeGrid").innerHTML=themes.map(t=>{
+  const owned=ownedThemes.includes(t.id),active=player.selected_theme===t.id;
+  return `<div class="tile"><div class="theme-swatch" style="background:${themeColors[t.id]||"#ff45a5"}"></div><strong>${esc(t.name)}</strong><small>${esc(t.description)}</small><small>${owned?"Уже куплена":t.is_free?"Бесплатно":`${t.price_coins} 🪙 или ${t.price_gems} 💎`}</small><button class="action" onclick="${owned?`selectTheme('${t.id}')`:`buyTheme('${t.id}','coins')`}">${active?"Выбрана":owned?"Применить":"Купить за монеты"}</button>${!owned&&!t.is_free?`<button class="action secondary" onclick="buyTheme('${t.id}','gems')">Купить за гемы</button>`:""}</div>`;
+ }).join("");
+}
+async function buyTheme(id,currency){
+ try{await rpc("flybap_buy_theme",{p_theme_id:id,p_currency:currency});await refreshPlayer();await loadThemes();alert("Тема куплена и применена! 🎨")}
+ catch(e){alert(fail(e))}
+}
+async function selectTheme(id){try{await rpc("flybap_select_theme",{p_theme_id:id});await refreshPlayer();renderThemes()}catch(e){alert(fail(e))}}
+async function saveUsername(){
+ try{await rpc("flybap_set_username",{p_username:document.getElementById("usernameInput").value});await refreshPlayer();msg("usernameStatus","Username сохранён!")}
+ catch(e){msg("usernameStatus",fail(e))}
+}
+async function createListing(){
+ const id=document.getElementById("sellItem").value,qty=Number(document.getElementById("sellQty").value),price=Number(document.getElementById("sellPrice").value);
+ if(!id||!Number.isInteger(qty)||qty<1||!Number.isInteger(price)||price<1){msg("sellStatus","Укажи предмет, количество и цену.");return}
+ try{await rpc("flybap_create_listing",{p_inventory_id:id,p_quantity:qty,p_price_coins:price});msg("sellStatus","Объявление создано!");await refreshInventory();await loadMarket()}
+ catch(e){msg("sellStatus",fail(e))}
+}
+async function loadMarket(){
+ const box=document.getElementById("marketList");box.innerHTML='<div class="loading">Загрузка рынка...</div>';
+ try{
+  const {data,error}=await db.from("flybap_market_listings").select("*").eq("status","active").order("created_at",{ascending:false});
+  if(error)throw error;listings=data||[];
+  const ids=[...new Set(listings.map(x=>x.inventory_id))];
+  let inv=[];if(ids.length){const r=await db.from("inventory").select("id,gift_id,quantity").in("id",ids);if(r.error)throw r.error;inv=r.data||[]}
+  const giftIds=[...new Set(inv.map(x=>x.gift_id))];let gifts=[];
+  if(giftIds.length){const r=await db.from("gift_catalog").select("id,name,rarity").in("id",giftIds);if(r.error)throw r.error;gifts=r.data||[]}
+  if(!listings.length){box.innerHTML='<p class="sub">Пока нет активных объявлений.</p>';return}
+  box.innerHTML=listings.map(l=>{const it=inv.find(x=>x.id===l.inventory_id),g=gifts.find(x=>x.id===it?.gift_id);return `<div class="listing"><b>${esc(g?.name||"Подарок")}</b><p class="small">Количество: ${l.quantity} · Продавец: ${l.seller_id===player.id?"Ты":"Игрок"}</p><b>${l.price_coins} 🪙</b>${l.seller_id===player.id?`<button class="action secondary" onclick="cancelListing('${l.id}')">Снять объявление</button>`:`<button class="action" onclick="buyListing('${l.id}')">Купить</button>`}</div>`}).join("");
+ }catch(e){box.innerHTML='<p class="status">'+esc(fail(e))+'</p>'}
+}
+async function buyListing(id){try{await rpc("flybap_buy_listing",{p_listing_id:id});await refreshAll();await loadMarket();alert("Покупка прошла успешно!")}catch(e){alert(fail(e))}}
+async function cancelListing(id){try{await rpc("flybap_cancel_listing",{p_listing_id:id});await refreshInventory();await loadMarket()}catch(e){alert(fail(e))}}
+async function createTrade(){
+ try{const id=await rpc("flybap_create_trade",{p_receiver_username:document.getElementById("receiverUsername").value});msg("tradeCreateStatus","Обмен создан: "+id);await loadTrades()}
+ catch(e){msg("tradeCreateStatus",fail(e))}
+}
+async function loadTrades(){
+ const box=document.getElementById("tradeList");box.innerHTML='<div class="loading">Загрузка обменов...</div>';
+ try{
+  const {data,error}=await db.from("flybap_trades").select("*").or(`sender_id.eq.${player.id},receiver_id.eq.${player.id}`).order("created_at",{ascending:false});
+  if(error)throw error;trades=data||[];
+  if(!trades.length){box.innerHTML='<p class="sub">У тебя пока нет обменов.</p>';return}
+  box.innerHTML=trades.map(t=>`<div class="trade-card"><b>Обмен ${t.id.slice(0,8)}</b><p class="small">Статус: ${esc(t.status)} · ${t.sender_id===player.id?"Ты отправитель":"Ты получатель"}</p><input class="field" id="inv-${t.id}" placeholder="ID предмета из инвентаря"><input class="field" id="qty-${t.id}" type="number" min="1" value="1"><button class="action secondary" onclick="addTradeItem('${t.id}')">Добавить свой предмет</button>${t.receiver_id===player.id?`<button class="action" onclick="acceptTrade('${t.id}')">Принять обмен</button>`:""}</div>`).join("");
+ }catch(e){box.innerHTML='<p class="status">'+esc(fail(e))+'</p>'}
+}
+async function addTradeItem(id){
+ try{const inventoryId=document.getElementById("inv-"+id).value;const quantity=Number(document.getElementById("qty-"+id).value);if(!inventory.some(x=>x.id===inventoryId))throw new Error("Укажи ID своего предмета из инвентаря.");await rpc("flybap_add_trade_items",{p_trade_id:id,p_items:[{inventory_id:inventoryId,quantity}]});alert("Предмет добавлен в обмен.");}
+ catch(e){alert(fail(e))}
+}
+async function acceptTrade(id){try{await rpc("flybap_accept_trade",{p_trade_id:id});await refreshAll();await loadTrades();alert("Обмен завершён!")}catch(e){alert(fail(e))}}
+window.Telegram?.WebApp?.expand?.();
+boot();
 </script>
-
 </body>
 </html>
